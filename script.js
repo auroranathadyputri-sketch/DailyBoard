@@ -458,8 +458,6 @@ renderCatatan();
 ambilKutipan();
 muatSemuaWidget();
 
-});
-
 // ==================== MINGGU KE-15 ====================
 // REFACTORING & TESTING MANUAL
 
