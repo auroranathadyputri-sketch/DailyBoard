@@ -1,0 +1,327 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fbe8f7;
+    color: #333;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #f7b2d8, #d9b8f5);
+    padding: 25px;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+header p {
+    margin: 8px 0 0;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #f458ff;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+/* MAIN */
+main {
+    width: 95%;
+    max-width: 1200px;
+    margin: 30px auto;
+
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+/* STATUS */
+#status {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+/* CARD */
+section {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+
+    min-width: 0;
+}
+
+section h2 {
+    margin-top: 0;
+    color: #f44ffd;
+}
+
+/* TUGAS */
+#tugas {
+    grid-column: 1;
+}
+
+#form-tugas {
+    display: flex;
+    gap: 8px;
+}
+
+#input-tugas {
+    flex: 1;
+}
+
+input,
+textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #a855f7;
+}
+
+/* SEARCH */
+.pencarian {
+    margin-top: 10px;
+}
+
+#cari-tugas {
+    width: 100%;
+}
+
+/* FILTER */
+.filter-tugas {
+    display: flex;
+    gap: 5px;
+    margin: 10px 0;
+}
+
+.filter-tugas button {
+    font-size: 12px;
+    padding: 8px 10px;
+}
+
+/* LIST */
+#daftar-tugas {
+    padding-left: 20px;
+}
+
+.tugas-item {
+    padding: 8px;
+    margin-bottom: 7px;
+    cursor: grab;
+}
+
+.tugas-item button {
+    margin-left: 5px;
+    padding: 5px 8px;
+    font-size: 12px;
+}
+
+.tugas-item.dragging {
+    opacity: 0.5;
+}
+
+.tugas-item.drag-over {
+    background: #f3e8ff;
+}
+
+/* CATATAN */
+#catatan-section {
+    grid-column: 2;
+}
+
+#form-catatan {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#input-catatan {
+    width: 100%;
+    min-height: 180px;
+    resize: vertical;
+}
+
+.catatan-item {
+    margin-top: 15px;
+    padding: 10px;
+    background: #fff7ed;
+    border-radius: 8px;
+}
+
+.catatan-item p {
+    margin-top: 0;
+}
+
+.catatan-item button {
+    padding: 5px 10px;
+}
+
+/* KUTIPAN */
+#kutipan {
+    grid-column: 3;
+}
+
+#kutipan-harian {
+    min-height: 180px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    font-style: italic;
+    line-height: 1.5;
+}
+
+/* CUACA */
+#cuaca {
+    grid-column: 4;
+}
+
+#form-cuaca {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#input-kota {
+    width: 100%;
+}
+
+#info-cuaca {
+    margin-top: 15px;
+    padding: 10px;
+    background: #eff6ff;
+    border-radius: 8px;
+    line-height: 1.5;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+}
+
+/* DARK MODE */
+body.dark-mode {
+    background: #18141f;
+    color: #eee;
+}
+
+body.dark-mode header {
+    background: linear-gradient(135deg, #3b244a, #31254b);
+}
+
+body.dark-mode section {
+    background: #241d2d;
+}
+
+body.dark-mode section h2 {
+    color: #d8b4fe;
+}
+
+body.dark-mode input,
+body.dark-mode textarea {
+    background: #302739;
+    color: white;
+    border-color: #51435f;
+}
+
+body.dark-mode .tugas-item.drag-over {
+    background: #3b2d4b;
+}
+
+body.dark-mode .catatan-item {
+    background: #302a20;
+}
+
+body.dark-mode #kutipan-harian {
+    background: #302739;
+}
+
+body.dark-mode #info-cuaca {
+    background: #202c3d;
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+
+    main {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #status {
+        grid-column: 1 / -1;
+    }
+
+    #tugas {
+        grid-column: 1;
+    }
+
+    #catatan-section {
+        grid-column: 2;
+    }
+
+    #kutipan {
+        grid-column: 1;
+    }
+
+    #cuaca {
+        grid-column: 2;
+    }
+}
+
+/* HP */
+@media (max-width: 650px) {
+
+    main {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #status,
+    #tugas,
+    #catatan-section,
+    #kutipan,
+    #cuaca {
+        width: 100%;
+    }
+
+    #form-tugas {
+        flex-direction: column;
+    }
+
+    .filter-tugas {
+        flex-direction: column;
+    }
+}

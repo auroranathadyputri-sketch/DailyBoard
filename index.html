@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DailyBoard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <div>
+                <h1>DailyBoard</h1>
+                <p>
+                    Selamat Datang di DailyBoard Aurora
+                </p>
+            </div>
+            <button
+                type="button"
+                id="toggle-tema">
+                ⭐ Mode Gelap
+            </button>
+        </div>
+    </header>
+
+    <main id="app">
+        <section id="tugas">
+            <h2>📚 Daftar Tugas</h2>
+
+            <!-- FORM TAMBAH TUGAS -->
+
+            <form id="form-tugas">
+                <input
+                    type="text"
+                    id="input-tugas"
+                    placeholder="Masukkan nama tugas"
+                    maxlength="100"
+                    autocomplete="off"
+                >
+                <button type="submit">
+                    Tambah Tugas
+                </button>
+
+            </form>
+
+            <div class="pencarian">
+                <input
+                    type="text"
+                    id="cari-tugas"
+                    placeholder="🧐 Cari tugas..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+            <div class="filter-tugas">
+                <button
+                    type="button"
+                    onclick="renderTugas('semua')">
+                    Semua
+                </button>
+
+                <button
+                    type="button"
+                    onclick="renderTugas('selesai')">
+                    Selesai
+                </button>
+
+                <button
+                    type="button"
+                    onclick="renderTugas('belum')">
+                    Belum Selesai
+                </button>
+            </div>
+
+            <ul id="daftar-tugas"></ul>
+
+        </section>
+
+        <section id="catatan-section">
+            <h2>✍🏻 Catatan</h2>
+            <form id="form-catatan">
+                <textarea
+                    id="input-catatan"
+                    placeholder="Tulis catatanmu di sini..."
+                    rows="5"
+                ></textarea>
+                <button type="submit">
+                    Simpan Catatan
+                </button>
+            </form>
+            <div id="daftar-catatan"></div>
+        </section>
+
+        <section id="kutipan">
+           <h2>🗞️ Kutipan</h2>
+           <div id="kutipan-harian">Memuat kutipan...</div>
+           <button type="button" id="refresh-kutipan">🔄 Refresh Kutipan</button>
+        </section>
+
+        <section id="cuaca">
+            <h2>🚨 Cuaca</h2>
+            <form id="form-cuaca">
+                <input
+                    type="text"
+                    id="input-kota"
+                    placeholder="Masukkan nama kota"
+                    autocomplete="off"
+                >
+                <button type="submit">
+                    Cek Cuaca
+                </button>
+            </form>
+            <div id="info-cuaca">
+                Masukkan nama kota untuk melihat cuaca.
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            © 2026 DailyBoard
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="storage.js"></script>
+    <script src="tugas.js"></script>
+    <script src="catatan.js"></script>
+    <script src="api.js"></script>
+
+</body>
+</html>
